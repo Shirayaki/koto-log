@@ -1,14 +1,6 @@
 {
-  "short_name": "noto",
-  "name": "noto - 日記アプリ",
-  "icons": [],
-  "start_url": "/",
-  "display": "standalone",
-  "theme_color": "#1D9E75",
-  "background_color": "#ffffff"
-}
-
-{
+  "short_name": "ことログ",
+  "name": "ことログ - 日記アプリ",
   "icons": [
     {
       "src": "/SVG/icon-192.png",
@@ -20,5 +12,9 @@
       "sizes": "512x512",
       "type": "image/png"
     }
-  ]
+  ],
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#1D9E75",
+  "background_color": "#ffffff"
 }
