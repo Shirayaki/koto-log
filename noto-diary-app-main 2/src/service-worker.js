@@ -4,12 +4,29 @@
 const PRECACHE_URLS = self.__WB_MANIFEST.map(({ url }) =>
   new URL(url, self.location.href).toString()
 );
-const CACHE_NAME = 'koto-log-precache-v1';
+
+// App images to cache for offline use.
+const IMAGE_URLS = [
+  '/SVG/日記を書く.svg',
+  '/SVG/icon-192.png',
+  '/SVG/ダッシュボード.svg',
+  '/SVG/知識DB.svg',
+  '/SVG/検索・フィルター.svg',
+  '/SVG/koto_log.svg',
+  '/SVG/日記一覧.svg',
+  '/SVG/logo.svg',
+  '/SVG/icon-512.png',
+].map((path) => new URL(path, self.location.href).toString());
+
+const CACHE_NAME = 'koto-log-precache-v2';
+
 const APP_SHELL_URL = new URL('index.html', self.registration.scope).toString();
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_URLS))
+    caches.open(CACHE_NAME).then((cache) =>
+      cache.addAll([...PRECACHE_URLS, ...IMAGE_URLS])
+    )
   );
 });
 
@@ -35,6 +52,7 @@ self.addEventListener('fetch', (event) => {
   }
 
   const requestUrl = new URL(request.url);
+
   if (requestUrl.origin !== self.location.origin) {
     return;
   }
