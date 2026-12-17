@@ -56,13 +56,13 @@ export default function Sidebar({
         <nav className="sb-nav">
           <div className="sb-label">メニュー</div>
 
-          {[
-            { id: 'dash', label: 'ダッシュボード', icon: 'ダッシュボード.svg'. },
-            { id: 'write', icon: '日記を書く.svg', label: '日記を書く' },
-            { id: 'list', icon: '日記一覧.svg', label: '日記一覧' },
-            { id: 'search', icon: '検索・フィルター.svg', label: '検索・フィルター' },
-            { id: 'kb', icon: '知識DB.svg', label: '知識DB' },
-          ].map(({ id, icon, label }) => (
+         {[
+          { id: 'dash', label: 'ダッシュボード', icon: 'dashboard.svg' },
+          { id: 'write', icon: 'write.svg', label: '日記を書く' },
+          { id: 'list', icon: 'list.svg', label: '日記一覧' },
+          { id: 'search', icon: 'search.svg', label: '検索・フィルター' },
+          { id: 'kb', icon: 'knowledge.svg', label: '知識DB' },
+         ].map(({ id, icon, label }) => (
             <button
               key={id}
               className={`sb-item ${page === id ? 'active' : ''}`}
